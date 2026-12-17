@@ -1,0 +1,132 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{Tensors from Scratch\\(Linear Functionals and the Dual Basis)}
+\author{Gary Ewing}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Basis and Vector Expansion}
+Any vector can be written uniquely as a linear combination of a chosen basis:
+\[
+v = v_1\hat{b}_1 + v_2\hat{b}_2.
+\]
+
+Previously we used an orthogonal basis aligned with the axes.  
+Now we use a slightly skewed basis:
+\[
+\hat{b}_1=\begin{pmatrix}1\\1\end{pmatrix},\qquad
+\hat{b}_2=\begin{pmatrix}0\\1\end{pmatrix}.
+\]
+(The second vector is no longer perpendicular to the first.)
+
+Keep the same components \(v_1=3\), \(v_2=4\). Then the actual vector becomes
+\begin{align*}
+v&=3\hat{b}_1+4\hat{b}_2\\
+&=3\begin{pmatrix}1\\1\end{pmatrix}+4\begin{pmatrix}0\\1\end{pmatrix}\\
+&=\begin{pmatrix}3\\3\end{pmatrix}+\begin{pmatrix}0\\4\end{pmatrix}
+=\begin{pmatrix}3\\7\end{pmatrix}.
+\end{align*}
+(The components stayed the same, but the basis vectors changed, so the geometric vector changed.)
+
+\section{Linear Functional}
+A linear functional (covector) \(f\) is a function that takes a vector and returns a number and obeys
+\begin{align*}
+f(c\vec{v}) &= c\,f(\vec{v}),\\
+f(\vec{v}+\vec{w}) &= f(\vec{v})+f(\vec{w}).
+\end{align*}
+
+We keep the same concrete rule as before:
+\[
+f\begin{pmatrix}x\\y\end{pmatrix}=2x+5y.
+\]
+
+\section{Applying Linearity}
+Substitute the expansion of \(v\):
+\[
+f(v)=f(3\hat{b}_1+4\hat{b}_2).
+\]
+Additivity and homogeneity give
+\[
+f(v)=3\,f(\hat{b}_1)+4\,f(\hat{b}_2).
+\]
+
+Now evaluate on the new basis vectors:
+\begin{align*}
+f_1&=f(\hat{b}_1)=f\begin{pmatrix}1\\1\end{pmatrix}\\
+&=2\cdot1+5\cdot1=7,\\
+f_2&=f(\hat{b}_2)=f\begin{pmatrix}0\\1\end{pmatrix}\\
+&=2\cdot0+5\cdot1=5.
+\end{align*}
+(These numbers changed because the basis vectors themselves changed.)
+
+Therefore
+\[
+f(v)=3\cdot7+4\cdot5=21+20=41.
+\]
+Direct check:
+\[
+f\begin{pmatrix}3\\7\end{pmatrix}=2\cdot3+5\cdot7=6+35=41.
+\]
+
+\section{Dual Basis}
+The dual basis is still defined by
+\[
+\hat{q}_i(\hat{b}_j)=\delta^i_j.
+\]
+Because the basis vectors changed, the dual basis covectors must also change.
+
+Solve for \(\hat{q}_1=[a\;b]\):
+\begin{align*}
+\hat{q}_1(\hat{b}_1)&=a\cdot1+b\cdot1=1,\\
+\hat{q}_1(\hat{b}_2)&=a\cdot0+b\cdot1=0.
+\end{align*}
+From the second equation \(b=0\); from the first equation \(a=1\).  
+Thus
+\[
+\hat{q}_1=[1\;0].
+\]
+
+Solve for \(\hat{q}_2=[c\;d]\):
+\begin{align*}
+\hat{q}_2(\hat{b}_1)&=c\cdot1+d\cdot1=0,\\
+\hat{q}_2(\hat{b}_2)&=c\cdot0+d\cdot1=1.
+\end{align*}
+From the second equation \(d=1\); from the first equation \(c+1=0\), so \(c=-1\).  
+Thus
+\[
+\hat{q}_2=[-1\;1].
+\]
+
+(Note that \(\hat{q}_2\) is no longer parallel to \(\hat{b}_2\). The dual basis has adjusted both its lengths and its directions to keep the pairing equal to the Kronecker delta.)
+
+Any linear functional expands in this dual basis:
+\[
+f=7\hat{q}_1+5\hat{q}_2.
+\]
+
+\section{Why the Dual-Basis Relations Hold}
+The two expressions for \(f(v)\)
+\[
+f(v)=v_1f_1+v_2f_2
+\quad\text{and}\quad
+f(v)=f_1\hat{q}_1(v)+f_2\hat{q}_2(v)
+\]
+must agree for every \(v\). Setting \(v=\hat{b}_1\) and \(v=\hat{b}_2\) forces the dual-basis relations we already solved above.
+
+\subsection*{Concrete check}
+\begin{align*}
+\hat{q}_1(\hat{b}_1)&=[1\;0]\begin{pmatrix}1\\1\end{pmatrix}=1,\\
+\hat{q}_1(\hat{b}_2)&=[1\;0]\begin{pmatrix}0\\1\end{pmatrix}=0,\\
+\hat{q}_2(\hat{b}_1)&=[-1\;1]\begin{pmatrix}1\\1\end{pmatrix}=0,\\
+\hat{q}_2(\hat{b}_2)&=[-1\;1]\begin{pmatrix}0\\1\end{pmatrix}=1.
+\end{align*}
+
+\section{Summary}
+\begin{itemize}
+\item Changing the basis changes both the geometric vector that a given set of components represents and the dual basis that pairs with it.
+\item The dual basis is uniquely determined by the requirement \(\hat{q}_i(\hat{b}_j)=\delta^i_j\); when the basis becomes skewed the dual basis vectors change direction as well as length.
+\item A linear functional is still completely determined by the numbers \(f(\hat{b}_i)\), which are now different because the basis vectors are different.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,639 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,angles,quotes,calc}
+
+% ------------------------------------------------------------------
+% Notation used throughout (same as Part 1)
+%   \vec{b}_i : basis vectors (arrows: they are NOT unit vectors)
+%   v^i       : contravariant (parallel-projection) components of a vector
+%   v_i       : covariant (perpendicular-projection) components of a vector
+%   q^i       : dual basis covectors (written as row vectors)
+%   f_i       : components of a covector
+%   Superscripts are labels, not powers.
+% ------------------------------------------------------------------
+
+% Shared TikZ styles
+\tikzset{
+  basis/.style={-{Stealth[length=2.5mm]}, very thick, blue!70!black},
+  dual/.style={-{Stealth[length=2.5mm]}, very thick, red!75!black},
+  vec/.style={-{Stealth[length=2.5mm]}, very thick, black},
+  comp/.style={-{Stealth[length=2.5mm]}, thick, green!50!black},
+  axisline/.style={gray, thin},
+  proj/.style={dashed, gray!70!black},
+}
+
+\title{Tensors from Scratch\\[0.3em]
+\large Part 2: Skewed Bases, the Dual Basis, and Two Kinds of Projection}
+\author{Gary Ewing}
+\date{}
+
+\begin{document}
+\maketitle
+
+\paragraph{Notation.}
+As in Part~1: basis vectors carry arrows, \(\vec{b}_1,\vec{b}_2\) (they are
+not unit vectors); vector components carry upper indices, \(v^1,v^2\); dual
+basis covectors carry upper indices, \(q^1,q^2\); covector components carry
+lower indices, \(f_1,f_2\). Superscripts are labels, not powers.
+
+Throughout, the left column uses the \textbf{orthogonal} basis from Part~1 and
+the right column uses a \textbf{skewed} basis.
+
+% ==================================================================
+\section{Basis and Vector Expansion}
+Any vector can be written uniquely as a linear combination of a chosen basis:
+\[
+\vec{v} = v^1\vec{b}_1 + v^2\vec{b}_2 .
+\]
+Use the same components \(v^1=3,\ v^2=4\) in both bases.
+
+\medskip
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Orthogonal basis}
+\[
+\vec{b}_1=\begin{pmatrix}2\\0\end{pmatrix},\qquad
+\vec{b}_2=\begin{pmatrix}0\\3\end{pmatrix}
+\]
+\begin{align*}
+\vec{v}&=3\vec{b}_1+4\vec{b}_2\\
+&=3\begin{pmatrix}2\\0\end{pmatrix}+4\begin{pmatrix}0\\3\end{pmatrix}\\
+&=\begin{pmatrix}6\\0\end{pmatrix}+\begin{pmatrix}0\\12\end{pmatrix}
+=\begin{pmatrix}6\\12\end{pmatrix}
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Skewed basis}
+\[
+\vec{b}_1=\begin{pmatrix}1\\1\end{pmatrix},\qquad
+\vec{b}_2=\begin{pmatrix}0\\1\end{pmatrix}
+\]
+\begin{align*}
+\vec{v}&=3\vec{b}_1+4\vec{b}_2\\
+&=3\begin{pmatrix}1\\1\end{pmatrix}+4\begin{pmatrix}0\\1\end{pmatrix}\\
+&=\begin{pmatrix}3\\3\end{pmatrix}+\begin{pmatrix}0\\4\end{pmatrix}
+=\begin{pmatrix}3\\7\end{pmatrix}
+\end{align*}
+\end{minipage}
+
+\medskip
+The same components produce different arrows, because the basis vectors are
+different.
+
+% ==================================================================
+\section{Linear Functional}
+A linear functional (covector) \(f\) takes a vector and returns a number, and
+obeys
+\begin{align*}
+f(c\,\vec{v}) &= c\,f(\vec{v}) && \text{(homogeneity)},\\
+f(\vec{v}+\vec{w}) &= f(\vec{v})+f(\vec{w}) && \text{(additivity)}.
+\end{align*}
+Concrete example (the same rule for both bases):
+\[
+f\begin{pmatrix}x\\y\end{pmatrix}=2x+5y,
+\qquad\text{i.e.}\qquad
+f=\begin{bmatrix}2&5\end{bmatrix}\ \text{in standard coordinates.}
+\]
+
+% ==================================================================
+\section{Applying Linearity}
+Substitute the expansion of \(\vec{v}\), then use additivity and homogeneity:
+\[
+f(\vec{v})=f(3\vec{b}_1+4\vec{b}_2)=f(3\vec{b}_1)+f(4\vec{b}_2)
+=3\,f(\vec{b}_1)+4\,f(\vec{b}_2).
+\]
+Call \(f_i=f(\vec{b}_i)\).
+
+\medskip
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Orthogonal}
+\begin{align*}
+f_1&=f\begin{pmatrix}2\\0\end{pmatrix}=2\cdot2+5\cdot0=4\\[0.4em]
+f_2&=f\begin{pmatrix}0\\3\end{pmatrix}=2\cdot0+5\cdot3=15\\[0.4em]
+f(\vec{v})&=3\cdot4+4\cdot15=12+60=72
+\end{align*}
+Direct check:
+\[
+f\begin{pmatrix}6\\12\end{pmatrix}=2\cdot6+5\cdot12=72\ \checkmark
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Skewed}
+\begin{align*}
+f_1&=f\begin{pmatrix}1\\1\end{pmatrix}=2\cdot1+5\cdot1=7\\[0.4em]
+f_2&=f\begin{pmatrix}0\\1\end{pmatrix}=2\cdot0+5\cdot1=5\\[0.4em]
+f(\vec{v})&=3\cdot7+4\cdot5=21+20=41
+\end{align*}
+Direct check:
+\[
+f\begin{pmatrix}3\\7\end{pmatrix}=2\cdot3+5\cdot7=41\ \checkmark
+\]
+\end{minipage}
+
+% ==================================================================
+\section{The Dual Basis: Two Ways to Find It}
+The dual basis \(\{q^1,q^2\}\) is the unique pair of linear functionals that
+satisfy
+\[
+q^i(\vec{b}_j)=\delta^i_j=
+\begin{cases}1 & i=j,\\ 0 & i\neq j.\end{cases}
+\]
+Written out, that is four conditions:
+\[
+q^1(\vec{b}_1)=1,\qquad q^1(\vec{b}_2)=0,\qquad
+q^2(\vec{b}_1)=0,\qquad q^2(\vec{b}_2)=1.
+\]
+Below we find the dual basis for the \textbf{skewed} basis
+\(\vec{b}_1=(1,1)\), \(\vec{b}_2=(0,1)\) in two independent ways and check that
+they agree.
+
+% ------------------------------------------------------------------
+\subsection{Method 1: Algebra (solve the \(\delta\) conditions)}
+
+\paragraph{Find \(q^1\).}
+Write \(q^1=\begin{bmatrix}a&b\end{bmatrix}\). Its two conditions are
+\begin{align*}
+q^1(\vec{b}_1)&=\begin{bmatrix}a&b\end{bmatrix}\begin{pmatrix}1\\1\end{pmatrix}=a\cdot1+b\cdot1=1
+&&\Rightarrow\quad a+b=1,\\[0.3em]
+q^1(\vec{b}_2)&=\begin{bmatrix}a&b\end{bmatrix}\begin{pmatrix}0\\1\end{pmatrix}=a\cdot0+b\cdot1=0
+&&\Rightarrow\quad b=0.
+\end{align*}
+Substitute \(b=0\) into the first equation:
+\[
+a+0=1\quad\Rightarrow\quad a=1.
+\]
+So \(q^1=\begin{bmatrix}1&0\end{bmatrix}\).
+
+\paragraph{Find \(q^2\).}
+Write \(q^2=\begin{bmatrix}c&d\end{bmatrix}\). Its two conditions are
+\begin{align*}
+q^2(\vec{b}_1)&=\begin{bmatrix}c&d\end{bmatrix}\begin{pmatrix}1\\1\end{pmatrix}=c\cdot1+d\cdot1=0
+&&\Rightarrow\quad c+d=0,\\[0.3em]
+q^2(\vec{b}_2)&=\begin{bmatrix}c&d\end{bmatrix}\begin{pmatrix}0\\1\end{pmatrix}=c\cdot0+d\cdot1=1
+&&\Rightarrow\quad d=1.
+\end{align*}
+Substitute \(d=1\) into the first equation:
+\[
+c+1=0\quad\Rightarrow\quad c=-1.
+\]
+So \(q^2=\begin{bmatrix}-1&1\end{bmatrix}\).
+
+\paragraph{Result.}
+\[
+\boxed{\;q^1=\begin{bmatrix}1&0\end{bmatrix},\qquad
+q^2=\begin{bmatrix}-1&1\end{bmatrix}\;}
+\]
+
+\paragraph{Remark (matrix shortcut).}
+Put the basis vectors in the columns of a matrix \(B\). The four \(\delta\)
+conditions say that the matrix whose \emph{rows} are \(q^1,q^2\) times \(B\) is
+the identity, so the rows of \(B^{-1}\) are the dual basis:
+\[
+B=\begin{bmatrix}1&0\\1&1\end{bmatrix},\qquad
+B^{-1}=\begin{bmatrix}1&0\\-1&1\end{bmatrix}
+\quad\leftarrow\ \text{row 1 is } q^1,\ \text{row 2 is } q^2.
+\]
+(For the orthogonal basis, \(B=\begin{bmatrix}2&0\\0&3\end{bmatrix}\) and
+\(B^{-1}=\begin{bmatrix}\tfrac12&0\\0&\tfrac13\end{bmatrix}\), which reproduces
+Part~1.)
+
+% ------------------------------------------------------------------
+\subsection{Method 2: Geometry (perpendicular direction, then length)}
+
+This is the approach in Fleisch, \emph{A Student's Guide to Vectors and
+Tensors}, Section~4.5. To draw a covector as an arrow, draw the row
+\(\begin{bmatrix}a&b\end{bmatrix}\) as the arrow \((a,b)\). Acting on a vector is
+then the dot product: \(q(\vec{v})=\vec{q}\cdot\vec{v}\). (This picture relies on
+the ordinary dot product of the plane.)
+
+Each dual basis vector is pinned down by two rules taken straight from the
+\(\delta\) conditions.
+
+\begin{description}
+\item[Rule 1 (direction).] \(q^i\) is \emph{perpendicular} to every original
+  basis vector with a different index. In 2-D: \(q^1\perp\vec{b}_2\) and
+  \(q^2\perp\vec{b}_1\). This is the condition \(q^i(\vec{b}_j)=0\) for
+  \(i\ne j\).
+\item[Rule 2 (length).] \(q^i\cdot\vec{b}_i=1\). Writing the dot product as
+  lengths times the cosine of the angle \(\theta_i\) between \(q^i\) and
+  \(\vec{b}_i\):
+  \[
+  |q^i|\,|\vec{b}_i|\cos\theta_i=1
+  \quad\Rightarrow\quad
+  |q^i|=\frac{1}{|\vec{b}_i|\cos\theta_i}.
+  \]
+  Because the product must be \(+1\), \(\cos\theta_i>0\): of the two possible
+  perpendicular directions, choose the one that makes an angle less than
+  \(90^\circ\) with \(\vec{b}_i\).
+\end{description}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.2]
+  % axes lines through the basis vectors
+  \draw[axisline] (-1.6,0) -- (2.2,0) node[right] {\small \(x\)};
+  \draw[axisline] (0,-0.4) -- (0,2.2) node[above] {\small \(y\)\,=\,\(\vec{b}_2\) axis};
+  \draw[axisline] (-0.4,-0.4) -- (2.0,2.0) node[above right] {\small \(\vec{b}_1\) axis};
+  % basis vectors
+  \draw[basis] (0,0) -- (1,1) node[right=2pt] {\(\vec{b}_1=(1,1)\)};
+  \draw[basis] (0,0) -- (0,1) node[above right=0pt and 1pt] {\(\vec{b}_2=(0,1)\)};
+  % dual vectors
+  \draw[dual] (0,0) -- (1,0) node[below=3pt] {\(q^1=(1,0)\)};
+  \draw[dual] (0,0) -- (-1,1) node[above left=1pt] {\(q^2=(-1,1)\)};
+  % right-angle marks
+  \draw[thin] (0.12,0) -- (0.12,0.12) -- (0,0.12);           % q1 _|_ b2
+  \draw[thin] ($(0,0)!0.17!(1,1)$) -- ++(-0.12,0.12) -- ($(0,0)!0.17!(-1,1)$); % q2 _|_ b1
+  % angles theta1 (between q1 and b1) and theta2 (between b2 and q2)
+  \coordinate (O) at (0,0);
+  \coordinate (Q1) at (1,0);
+  \coordinate (B1) at (1,1);
+  \coordinate (B2) at (0,1);
+  \coordinate (Q2) at (-1,1);
+  \pic[draw, angle radius=0.9cm, "\(\theta_1\)", angle eccentricity=1.3] {angle=Q1--O--B1};
+  \pic[draw, angle radius=0.9cm, "\(\theta_2\)", angle eccentricity=1.3] {angle=B2--O--Q2};
+\end{tikzpicture}
+\caption{Skewed basis (blue) and its dual basis (red). \(q^1\) is
+perpendicular to \(\vec{b}_2\); \(q^2\) is perpendicular to \(\vec{b}_1\).
+Both angles \(\theta_1\) and \(\theta_2\) are \(45^\circ\).}
+\end{figure}
+
+\paragraph{Find \(q^1\).}
+\begin{enumerate}
+\item \emph{Direction.} \(q^1\perp\vec{b}_2=(0,1)\). A vector \((a,b)\) is
+  perpendicular to \((0,1)\) when
+  \[
+  (a,b)\cdot(0,1)=a\cdot0+b\cdot1=b=0,
+  \]
+  so \(q^1\) lies along the \(x\)-axis: either \((1,0)\) or \((-1,0)\).
+\item \emph{Pick the sign.} Test each against \(\vec{b}_1=(1,1)\):
+  \[
+  (1,0)\cdot(1,1)=1>0,\qquad(-1,0)\cdot(1,1)=-1<0.
+  \]
+  Keep the positive one: unit direction \(\hat{u}_1=(1,0)\).
+\item \emph{Angle.} \(\vec{b}_1\) points at \(45^\circ\) above the \(x\)-axis,
+  and \(\hat{u}_1\) points along the \(x\)-axis, so \(\theta_1=45^\circ\) and
+  \(\cos\theta_1=\tfrac{1}{\sqrt2}\).
+\item \emph{Length of \(\vec{b}_1\).}
+  \(|\vec{b}_1|=\sqrt{1^2+1^2}=\sqrt2\).
+\item \emph{Length of \(q^1\).}
+  \[
+  |q^1|=\frac{1}{|\vec{b}_1|\cos\theta_1}
+  =\frac{1}{\sqrt2\cdot\frac{1}{\sqrt2}}
+  =\frac{1}{1}=1.
+  \]
+\item \emph{Assemble.} \(q^1=|q^1|\,\hat{u}_1=1\cdot(1,0)=(1,0)\).
+\end{enumerate}
+
+\paragraph{Find \(q^2\).}
+\begin{enumerate}
+\item \emph{Direction.} \(q^2\perp\vec{b}_1=(1,1)\). A vector \((c,d)\) is
+  perpendicular to \((1,1)\) when
+  \[
+  (c,d)\cdot(1,1)=c+d=0\quad\Rightarrow\quad c=-d,
+  \]
+  so \(q^2\) points along \((-1,1)\) or \((1,-1)\).
+\item \emph{Pick the sign.} Test each against \(\vec{b}_2=(0,1)\):
+  \[
+  (-1,1)\cdot(0,1)=1>0,\qquad(1,-1)\cdot(0,1)=-1<0.
+  \]
+  Keep \((-1,1)\). Its length is \(\sqrt{(-1)^2+1^2}=\sqrt2\), so the unit
+  direction is \(\hat{u}_2=\tfrac{1}{\sqrt2}(-1,1)\).
+\item \emph{Angle.} \(\hat{u}_2\) points at \(135^\circ\) from the \(x\)-axis
+  and \(\vec{b}_2\) points at \(90^\circ\), so
+  \(\theta_2=135^\circ-90^\circ=45^\circ\) and
+  \(\cos\theta_2=\tfrac{1}{\sqrt2}\).
+\item \emph{Length of \(\vec{b}_2\).}
+  \(|\vec{b}_2|=\sqrt{0^2+1^2}=1\).
+\item \emph{Length of \(q^2\).}
+  \[
+  |q^2|=\frac{1}{|\vec{b}_2|\cos\theta_2}
+  =\frac{1}{1\cdot\frac{1}{\sqrt2}}
+  =\sqrt2.
+  \]
+\item \emph{Assemble.}
+  \(q^2=|q^2|\,\hat{u}_2=\sqrt2\cdot\tfrac{1}{\sqrt2}(-1,1)=(-1,1)\).
+\end{enumerate}
+
+\paragraph{Both methods agree.}
+\[
+\text{Method 1: } q^1=\begin{bmatrix}1&0\end{bmatrix},\ q^2=\begin{bmatrix}-1&1\end{bmatrix}
+\qquad
+\text{Method 2: } q^1=(1,0),\ q^2=(-1,1).\ \checkmark
+\]
+
+\paragraph{Orthogonal basis, same recipe.}
+For \(\vec{b}_1=(2,0)\), \(\vec{b}_2=(0,3)\): \(q^1\perp\vec{b}_2\) puts \(q^1\)
+along the \(x\)-axis, the same direction as \(\vec{b}_1\), so \(\theta_1=0^\circ\)
+and \(|q^1|=\frac{1}{2\cdot\cos0^\circ}=\tfrac12\). Likewise
+\(|q^2|=\frac{1}{3\cdot\cos0^\circ}=\tfrac13\). This gives
+\(q^1=\begin{bmatrix}\tfrac12&0\end{bmatrix}\),
+\(q^2=\begin{bmatrix}0&\tfrac13\end{bmatrix}\), as in Part~1. In an orthogonal
+basis every \(\theta_i=0\), so the dual basis only changes \emph{length};
+in a skewed basis it changes \emph{direction} too.
+
+% ------------------------------------------------------------------
+\subsection{Check of \(q^i(\vec{b}_j)=\delta^i_j\) (skewed basis)}
+\begin{align*}
+q^1(\vec{b}_1)&=\begin{bmatrix}1&0\end{bmatrix}\begin{pmatrix}1\\1\end{pmatrix}=1\cdot1+0\cdot1=1,&
+q^1(\vec{b}_2)&=\begin{bmatrix}1&0\end{bmatrix}\begin{pmatrix}0\\1\end{pmatrix}=1\cdot0+0\cdot1=0,\\[0.3em]
+q^2(\vec{b}_1)&=\begin{bmatrix}-1&1\end{bmatrix}\begin{pmatrix}1\\1\end{pmatrix}=-1+1=0,&
+q^2(\vec{b}_2)&=\begin{bmatrix}-1&1\end{bmatrix}\begin{pmatrix}0\\1\end{pmatrix}=0+1=1.
+\end{align*}
+
+% ==================================================================
+\section{Two Kinds of Components: Parallel and Perpendicular Projection}
+
+In an orthogonal basis there is only one sensible way to project a vector onto
+an axis. In a skewed basis there are two, and they give different numbers
+(Fleisch, Sections~4.4--4.6):
+
+\begin{itemize}
+\item \textbf{Parallel projection.} Slide along lines \emph{parallel to the
+  other axis}. This gives the \emph{contravariant} components \(v^1,v^2\),
+  which combine with the original basis: \(\vec{v}=v^1\vec{b}_1+v^2\vec{b}_2\).
+\item \textbf{Perpendicular projection.} Drop lines \emph{perpendicular to the
+  axis}. This gives the \emph{covariant} components \(v_1,v_2\), which combine
+  with the dual basis: \(\vec{v}=v_1q^1+v_2q^2\).
+\end{itemize}
+We use the skewed basis and \(\vec{v}=(3,7)\) for both.
+
+% ------------------------------------------------------------------
+\subsection{Parallel projection \(\to\) contravariant components \(v^1, v^2\)}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \draw[axisline] (-1,0) -- (6,0) node[right] {\small \(x\)};
+  \draw[axisline] (0,-1) -- (0,8.2) node[above] {\small \(\vec{b}_2\) axis (\(x=0\))};
+  \draw[axisline] (-1,-1) -- (6,6) node[above right] {\small \(\vec{b}_1\) axis (\(y=x\))};
+  % projection lines
+  \draw[proj] (3,7) -- (3,3) node[pos=0.5, right] {\small parallel to \(\vec{b}_2\)};
+  \draw[proj] (3,7) -- (0,4) node[pos=0.45, above left] {\small parallel to \(\vec{b}_1\)};
+  % components
+  \draw[comp] (0,0) -- (3,3) node[below right] {\(3\vec{b}_1=(3,3)\)};
+  \draw[comp] (0,0) -- (0,4) node[left] {\(4\vec{b}_2=(0,4)\)};
+  % basis vectors
+  \draw[basis] (0,0) -- (1,1);
+  \draw[basis] (0,0) -- (0,1);
+  \node[blue!70!black, right] at (1,0.8) {\small \(\vec{b}_1\)};
+  \node[blue!70!black, left] at (0,0.7) {\small \(\vec{b}_2\)};
+  % the vector
+  \draw[vec] (0,0) -- (3,7) node[above right] {\(\vec{v}=(3,7)\)};
+  \fill (3,3) circle (2pt);
+  \fill (0,4) circle (2pt);
+\end{tikzpicture}
+\caption{Parallel projection. Each dashed line runs parallel to the
+\emph{other} basis vector. The pieces \(3\vec{b}_1\) and \(4\vec{b}_2\) add
+head-to-tail to give \(\vec{v}\).}
+\end{figure}
+
+\paragraph{Way A: geometry (intersect the lines).}
+\begin{enumerate}
+\item \emph{Project onto the \(\vec{b}_1\) axis.} Through the tip \((3,7)\),
+  draw a line parallel to \(\vec{b}_2=(0,1)\):
+  \[
+  (x,y)=(3,7)+t\,(0,1)=(3,\;7+t).
+  \]
+  The \(\vec{b}_1\) axis is the line \(y=x\). Set the coordinates equal:
+  \[
+  7+t=3\quad\Rightarrow\quad t=-4\quad\Rightarrow\quad(x,y)=(3,3).
+  \]
+  The point \((3,3)\) equals \(3\,(1,1)=3\vec{b}_1\), so \(v^1=3\).
+\item \emph{Project onto the \(\vec{b}_2\) axis.} Through the tip \((3,7)\),
+  draw a line parallel to \(\vec{b}_1=(1,1)\):
+  \[
+  (x,y)=(3,7)+t\,(1,1)=(3+t,\;7+t).
+  \]
+  The \(\vec{b}_2\) axis is the line \(x=0\):
+  \[
+  3+t=0\quad\Rightarrow\quad t=-3\quad\Rightarrow\quad(x,y)=(0,4).
+  \]
+  The point \((0,4)\) equals \(4\,(0,1)=4\vec{b}_2\), so \(v^2=4\).
+\end{enumerate}
+
+\paragraph{Way B: algebra.}
+Write \(\vec{v}=v^1\vec{b}_1+v^2\vec{b}_2\) and match the \(x\) and \(y\) rows:
+\[
+\begin{pmatrix}3\\7\end{pmatrix}
+=v^1\begin{pmatrix}1\\1\end{pmatrix}+v^2\begin{pmatrix}0\\1\end{pmatrix}
+\quad\Rightarrow\quad
+\begin{aligned}
+x:&\quad 3=v^1\cdot1+v^2\cdot0=v^1,\\
+y:&\quad 7=v^1\cdot1+v^2\cdot1=v^1+v^2.
+\end{aligned}
+\]
+The first row gives \(v^1=3\). Substitute into the second:
+\(7=3+v^2\Rightarrow v^2=4\).
+
+\emph{Shortcut using the dual basis} (the component extractor from Part~1):
+\[
+v^1=q^1(\vec{v})=\begin{bmatrix}1&0\end{bmatrix}\begin{pmatrix}3\\7\end{pmatrix}=3,
+\qquad
+v^2=q^2(\vec{v})=\begin{bmatrix}-1&1\end{bmatrix}\begin{pmatrix}3\\7\end{pmatrix}=-3+7=4.
+\]
+
+\paragraph{Check.}
+\(3\vec{b}_1+4\vec{b}_2=(3,3)+(0,4)=(3,7)=\vec{v}\ \checkmark\)
+
+% ------------------------------------------------------------------
+\subsection{Perpendicular projection \(\to\) covariant components \(v_1, v_2\)}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \draw[axisline] (-1.5,0) -- (6,0) node[right] {\small \(x\)};
+  \draw[axisline] (0,-1) -- (0,8.2) node[above] {\small \(\vec{b}_2\) axis};
+  \draw[axisline] (-1,-1) -- (6.5,6.5) node[above right] {\small \(\vec{b}_1\) axis};
+  % perpendicular projection lines with right-angle marks
+  \draw[proj] (3,7) -- (5,5);
+  \draw[proj] (3,7) -- (0,7);
+  \draw[thin] ($(5,5)!0.35cm!(0,0)$) -- ++(-0.247,0.247) -- ($(5,5)!0.35cm!(3,7)$);
+  \draw[thin] (0,6.65) -- (0.35,6.65) -- (0.35,7);
+  % projection lengths
+  \draw[comp] (0,0) -- (5,5) node[below right] {\(\ell_1\) ends at \((5,5)\)};
+  \draw[comp] (0,0) -- (0,7) node[left] {\(\ell_2\) ends at \((0,7)\)};
+  % dual basis
+  \draw[dual] (0,0) -- (1,0) node[below] {\small \(q^1\)};
+  \draw[dual] (0,0) -- (-1,1) node[left] {\small \(q^2\)};
+  % vector
+  \draw[vec] (0,0) -- (3,7) node[above] {\(\vec{v}=(3,7)\)};
+  % angles
+  \coordinate (O) at (0,0);
+  \coordinate (V) at (3,7);
+  \coordinate (A1) at (5,5);
+  \coordinate (A2) at (0,7);
+  \pic[draw, angle radius=1.6cm, "\(\alpha_1\)", angle eccentricity=1.25] {angle=A1--O--V};
+  \pic[draw, angle radius=2.4cm, "\(\alpha_2\)", angle eccentricity=1.2] {angle=V--O--A2};
+\end{tikzpicture}
+\caption{Perpendicular projection. Each dashed line meets its axis at a right
+angle. \(\ell_1\) and \(\ell_2\) are the lengths of the ``shadows'' of
+\(\vec{v}\) on the two axes. The dual basis vectors (red) are also drawn.}
+\end{figure}
+
+\paragraph{Way A: geometry (Fleisch's recipe).}
+Fleisch finds the covariant components in three steps: (i) measure the
+perpendicular shadow \(\ell_i\) of \(\vec{v}\) on the \(\vec{b}_i\) axis;
+(ii) convert that shadow into a length along the dual direction,
+\(v_i\,|q^i|=\ell_i/\cos\theta_i\); (iii) divide by \(|q^i|\).
+
+\begin{enumerate}
+\item \emph{Length and direction of \(\vec{v}\).}
+  \[
+  |\vec{v}|=\sqrt{3^2+7^2}=\sqrt{9+49}=\sqrt{58}\approx7.616,
+  \qquad
+  \text{angle from the \(x\)-axis}=\arctan\tfrac{7}{3}\approx66.80^\circ.
+  \]
+\item \emph{Angles between \(\vec{v}\) and each axis.}
+  \(\vec{b}_1\) points at \(45^\circ\) and \(\vec{b}_2\) at \(90^\circ\), so
+  \[
+  \alpha_1=66.80^\circ-45^\circ=21.80^\circ,
+  \qquad
+  \alpha_2=90^\circ-66.80^\circ=23.20^\circ.
+  \]
+\item \emph{Perpendicular shadows.}
+  \begin{align*}
+  \ell_1&=|\vec{v}|\cos\alpha_1=7.616\times\cos21.80^\circ=7.616\times0.9285\approx7.071\quad(=5\sqrt2),\\
+  \ell_2&=|\vec{v}|\cos\alpha_2=7.616\times\cos23.20^\circ=7.616\times0.9191\approx7.000.
+  \end{align*}
+  These match the figure: the foot \((5,5)\) is \(\sqrt{5^2+5^2}=5\sqrt2\) from
+  the origin, and the foot \((0,7)\) is \(7\) from the origin.
+\item \emph{Convert to length along the dual direction.} From
+  Section~4.2, \(\theta_1=\theta_2=45^\circ\), so \(\cos\theta_i=0.7071\):
+  \[
+  v_1|q^1|=\frac{\ell_1}{\cos\theta_1}=\frac{7.071}{0.7071}=10.00,
+  \qquad
+  v_2|q^2|=\frac{\ell_2}{\cos\theta_2}=\frac{7.000}{0.7071}=9.899.
+  \]
+\item \emph{Divide by the dual lengths} \(|q^1|=1\), \(|q^2|=\sqrt2\approx1.414\):
+  \[
+  v_1=\frac{10.00}{1}=10,
+  \qquad
+  v_2=\frac{9.899}{1.414}=7.00.
+  \]
+\end{enumerate}
+
+\paragraph{Way B: algebra.}
+Write \(\vec{v}=v_1q^1+v_2q^2\) (dual vectors drawn as arrows) and match rows:
+\[
+\begin{pmatrix}3\\7\end{pmatrix}
+=v_1\begin{pmatrix}1\\0\end{pmatrix}+v_2\begin{pmatrix}-1\\1\end{pmatrix}
+\quad\Rightarrow\quad
+\begin{aligned}
+x:&\quad 3=v_1\cdot1+v_2\cdot(-1)=v_1-v_2,\\
+y:&\quad 7=v_1\cdot0+v_2\cdot1=v_2.
+\end{aligned}
+\]
+The second row gives \(v_2=7\). Substitute into the first:
+\(3=v_1-7\Rightarrow v_1=10\).
+
+\emph{Shortcut using the original basis} (Fleisch Eq.~4.41):
+\[
+v_1=\vec{v}\cdot\vec{b}_1=(3)(1)+(7)(1)=10,
+\qquad
+v_2=\vec{v}\cdot\vec{b}_2=(3)(0)+(7)(1)=7.
+\]
+
+\paragraph{Why step 4 of Way A works.}
+The perpendicular shadow on the \(\vec{b}_i\) axis is the dot product with the
+unit vector along that axis:
+\[
+\ell_i=\vec{v}\cdot\frac{\vec{b}_i}{|\vec{b}_i|}=\frac{v_i}{|\vec{b}_i|}.
+\]
+Rule~2 of Section~4.2 rearranges to \(\dfrac{1}{|\vec{b}_i|}=|q^i|\cos\theta_i\).
+Substituting,
+\[
+\ell_i=v_i\,|q^i|\cos\theta_i
+\quad\Longrightarrow\quad
+v_i\,|q^i|=\frac{\ell_i}{\cos\theta_i},
+\]
+which is exactly step~4.
+
+\paragraph{Check.}
+\(10\,q^1+7\,q^2=10(1,0)+7(-1,1)=(10,0)+(-7,7)=(3,7)=\vec{v}\ \checkmark\)
+
+% ------------------------------------------------------------------
+\subsection{Why it matters which basis you pair them with}
+The perpendicular-projection numbers do \emph{not} rebuild \(\vec{v}\) from the
+original basis:
+\[
+10\,\vec{b}_1+7\,\vec{b}_2=(10,10)+(0,7)=(10,17)\neq(3,7).
+\]
+Contravariant components belong with the original basis, and covariant
+components belong with the dual basis:
+\[
+\vec{v}=v^1\vec{b}_1+v^2\vec{b}_2=v_1q^1+v_2q^2
+\quad\Longrightarrow\quad
+(3,7)=3\vec{b}_1+4\vec{b}_2=10\,q^1+7\,q^2 .
+\]
+In the orthogonal basis the two kinds of projection are the same operation, so
+this distinction never appears.
+
+% ==================================================================
+\section{Back to the Covector \(f\): Two Ways to Get \(f_1, f_2\)}
+
+\paragraph{Way 1: evaluate \(f\) on the basis vectors} (Section~3):
+\[
+f_1=f(\vec{b}_1)=7,\qquad f_2=f(\vec{b}_2)=5.
+\]
+
+\paragraph{Way 2: expand \(f\) in the dual basis and solve.}
+Write \(f=f_1q^1+f_2q^2\) and match the two entries of the row vector:
+\[
+\begin{bmatrix}2&5\end{bmatrix}
+=f_1\begin{bmatrix}1&0\end{bmatrix}+f_2\begin{bmatrix}-1&1\end{bmatrix}
+=\begin{bmatrix}f_1-f_2&f_2\end{bmatrix}
+\quad\Rightarrow\quad
+\begin{aligned}
+\text{entry 2:}&\quad f_2=5,\\
+\text{entry 1:}&\quad f_1-5=2\ \Rightarrow\ f_1=7.
+\end{aligned}
+\]
+Both ways give \(f=7q^1+5q^2\).
+
+Notice that Way~1 is exactly the perpendicular-projection shortcut of
+Section~5.2 applied to the arrow \((2,5)\): \((2,5)\cdot\vec{b}_1=7\) and
+\((2,5)\cdot\vec{b}_2=5\). A covector's components are naturally
+\emph{covariant}, which is why they carry lower indices.
+
+\paragraph{Results for both bases.}
+\[
+\text{Orthogonal: } f=4q^1+15q^2,
+\qquad
+\text{Skewed: } f=7q^1+5q^2 .
+\]
+
+% ==================================================================
+\section{Summary}
+\begin{itemize}
+\item The same components produce different vectors when the basis changes.
+\item The numbers \(f_i=f(\vec{b}_i)\) change because the basis vectors
+      change.
+\item The dual basis can be found two ways:
+      \emph{algebraically}, by solving \(q^i(\vec{b}_j)=\delta^i_j\) (the rows
+      of \(B^{-1}\)), or \emph{geometrically}, by taking \(q^i\perp\vec{b}_j\)
+      for \(j\ne i\) and \(|q^i|=1/(|\vec{b}_i|\cos\theta_i)\).
+\item The dual basis adjusts length and, when the basis is skewed, direction,
+      so that \(q^i(\vec{b}_j)=\delta^i_j\) remains true.
+\item Parallel projection gives contravariant components \(v^i\), which pair
+      with \(\vec{b}_i\); perpendicular projection gives covariant components
+      \(v_i\), which pair with \(q^i\).
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+ & Orthogonal \((2,0),(0,3)\) & Skewed \((1,1),(0,1)\)\\
+\hline
+\(\vec{v}\) from \(v^1=3,\ v^2=4\) & \((6,12)\) & \((3,7)\)\\
+\(q^1,\ q^2\) & \([\tfrac12\ 0],\ [0\ \tfrac13]\) & \([1\ 0],\ [-1\ 1]\)\\
+contravariant \(v^1, v^2\) (parallel) & \(3,\ 4\) & \(3,\ 4\)\\
+covariant \(v_1, v_2\) (perpendicular) & \(12,\ 36\) & \(10,\ 7\)\\
+\(f_1, f_2\) & \(4,\ 15\) & \(7,\ 5\)\\
+\hline
+\end{tabular}
+\end{center}
+
+\end{document}

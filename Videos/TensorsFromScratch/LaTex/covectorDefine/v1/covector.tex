@@ -1,0 +1,151 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\geometry{margin=1in}
+
+\definecolor{headingRed}{RGB}{178, 34, 34}
+\definecolor{labelBlue}{RGB}{0, 102, 204}
+
+\title{Tensors from Scratch \\ (Linear Functionals and the Dual Basis)}
+\author{Gary Ewing}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Basis}
+
+\[
+\text{Basis: }\hat{b}_1,\ \hat{b}_2,\ \hat{b}_3
+\]
+
+\section*{Vector Expansion}
+
+\[
+\begin{bmatrix} 3 \\ -4 \\ 2 \end{bmatrix}
+=
+3\hat{b}_1 + (-4)\hat{b}_2 + 2\hat{b}_3
+\]
+
+\[
+v = v_1\hat{b}_1 + v_2\hat{b}_2 + v_3\hat{b}_3
+\]
+
+\section*{Linear Functional}
+
+\[
+f(v) = f\bigl(v_1\hat{b}_1 + v_2\hat{b}_2 + v_3\hat{b}_3\bigr)
+\]
+
+\subsection*{Properties of a Linear Functional}
+
+\begin{enumerate}
+  \item \textbf{(Homogeneity)} \quad $c\,f(\vec{v}) = f(c\vec{v})$
+  \item \textbf{(Additivity)} \quad $f(\vec{v}+\vec{w}) = f(\vec{v}) + f(\vec{w})$
+\end{enumerate}
+
+\section*{Applying Linearity}
+
+By additivity:
+\[
+f(v) = f(v_1\hat{b}_1) + f(v_2\hat{b}_2) + f(v_3\hat{b}_3)
+\]
+
+By homogeneity:
+\[
+f(v) = v_1\,f(\hat{b}_1) + v_2\,f(\hat{b}_2) + v_3\,f(\hat{b}_3)
+\]
+
+The quantities \(f(\hat{b}_i)\) are numbers. Define
+\[
+f_n = f(\hat{b}_n).
+\]
+Then
+\[
+f(v) = v_1 f_1 + v_2 f_2 + v_3 f_3.
+\]
+
+\section*{Matrix Form}
+
+\[
+\begin{bmatrix} f_1 & f_2 & f_3 \end{bmatrix}
+\begin{pmatrix}
+\begin{bmatrix} v_1 \\ v_2 \\ v_3 \end{bmatrix}
+\end{pmatrix}
+=
+v_1 f_1 + v_2 f_2 + v_3 f_3
+\]
+
+\section*{Dual Basis}
+
+Introduce the dual basis vectors \(\hat{q}_1,\hat{q}_2,\hat{q}_3\):
+\[
+\begin{bmatrix} f_1 & f_2 & f_3 \end{bmatrix}
+=
+f_1\hat{q}_1 + f_2\hat{q}_2 + f_3\hat{q}_3
+\]
+and
+\[
+f = f_1\hat{q}_1 + f_2\hat{q}_2 + f_3\hat{q}_3.
+\]
+
+Combining the two expressions for \(f(v)\):
+\[
+f(v)
+=
+v_1 f_1 + v_2 f_2 + v_3 f_3
+=
+f_1\,\hat{q}_1(v) + f_2\,\hat{q}_2(v) + f_3\,\hat{q}_3(v).
+\]
+
+\section*{Components via the Dual Basis}
+
+\[
+v_1 = \hat{q}_1(v)
+=
+\hat{q}_1\bigl(v_1\hat{b}_1 + v_2\hat{b}_2 + v_3\hat{b}_3\bigr)
+\]
+\[
+v_1
+=
+v_1\,\hat{q}_1(\hat{b}_1)
++
+v_2\,\hat{q}_1(\hat{b}_2)
++
+v_3\,\hat{q}_1(\hat{b}_3)
+\]
+which forces the dual-basis relations
+\[
+\hat{q}_1(\hat{b}_1) = 1,\qquad
+\hat{q}_1(\hat{b}_2) = 0,\qquad
+\hat{q}_1(\hat{b}_3) = 0.
+\]
+
+Similarly,
+\[
+\hat{q}_2(\hat{b}_1) = 0,\qquad
+\hat{q}_2(\hat{b}_2) = 1,\qquad
+\hat{q}_2(\hat{b}_3) = 0,
+\]
+\[
+\hat{q}_3(\hat{b}_1) = 0,\qquad
+\hat{q}_3(\hat{b}_2) = 0,\qquad
+\hat{q}_3(\hat{b}_3) = 1.
+\]
+
+In other words,
+\[
+\hat{q}_i(\hat{b}_j) = \delta_{ij}.
+\]
+
+Thus any linear functional has the expansion
+\[
+f = f_1\hat{q}_1 + f_2\hat{q}_2 + f_3\hat{q}_3
+\]
+with respect to the dual basis.
+
+\end{document}

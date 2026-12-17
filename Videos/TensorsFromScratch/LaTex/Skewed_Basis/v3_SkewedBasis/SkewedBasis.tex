@@ -1,0 +1,146 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{Tensors from Scratch\\(Linear Functionals and the Dual Basis)}
+\author{Gary Ewing}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Basis and Vector Expansion}
+Any vector can be written uniquely as a linear combination of a chosen basis:
+\[
+v = v_1\hat{b}_1 + v_2\hat{b}_2.
+\]
+
+\begin{align*}
+\text{Orthogonal:}\quad
+&\hat{b}_1=\begin{pmatrix}2\\0\end{pmatrix},\ 
+\hat{b}_2=\begin{pmatrix}0\\3\end{pmatrix}
+&
+\text{Skewed:}\quad
+&\hat{b}_1=\begin{pmatrix}1\\1\end{pmatrix},\ 
+\hat{b}_2=\begin{pmatrix}0\\1\end{pmatrix}\\[1em]
+\text{Components }v_1=3,\ v_2=4:\quad
+&v=3\hat{b}_1+4\hat{b}_2=\begin{pmatrix}6\\12\end{pmatrix}
+&
+&v=3\hat{b}_1+4\hat{b}_2\\
+&&&=\ 3\begin{pmatrix}1\\1\end{pmatrix}+4\begin{pmatrix}0\\1\end{pmatrix}\\
+&&&=\ \begin{pmatrix}3\\3\end{pmatrix}+\begin{pmatrix}0\\4\end{pmatrix}
+=\begin{pmatrix}3\\7\end{pmatrix}
+\end{align*}
+
+\section{Linear Functional}
+A linear functional (covector) \(f\) is a function that takes a vector and returns a number and obeys
+\begin{align*}
+f(c\vec{v}) &= c\,f(\vec{v}),\\
+f(\vec{v}+\vec{w}) &= f(\vec{v})+f(\vec{w}).
+\end{align*}
+
+Concrete example (same rule for both bases):
+\[
+f\begin{pmatrix}x\\y\end{pmatrix}=2x+5y.
+\]
+
+\section{Applying Linearity}
+Substitute the expansion of \(v\):
+\[
+f(v)=f(3\hat{b}_1+4\hat{b}_2).
+\]
+Additivity and homogeneity give
+\[
+f(v)=3\,f(\hat{b}_1)+4\,f(\hat{b}_2).
+\]
+
+\begin{align*}
+\text{Orthogonal:}\quad
+&f_1=f\begin{pmatrix}2\\0\end{pmatrix}=2\cdot2+5\cdot0=4
+&
+\text{Skewed:}\quad
+&f_1=f\begin{pmatrix}1\\1\end{pmatrix}=2\cdot1+5\cdot1=7\\[1em]
+&f_2=f\begin{pmatrix}0\\3\end{pmatrix}=2\cdot0+5\cdot3=15
+&
+&f_2=f\begin{pmatrix}0\\1\end{pmatrix}=2\cdot0+5\cdot1=5\\[1em]
+\text{Therefore}\quad
+&f(v)=3\cdot4+4\cdot15=72
+&
+&f(v)=3\cdot7+4\cdot5=41\\[1em]
+\text{Direct check}\quad
+&f\begin{pmatrix}6\\12\end{pmatrix}=2\cdot6+5\cdot12=72
+&
+&f\begin{pmatrix}3\\7\end{pmatrix}=2\cdot3+5\cdot7=41
+\end{align*}
+
+\section{Dual Basis}
+The dual basis \(\{\hat{q}_1,\hat{q}_2\}\) is the unique set of linear functionals that satisfy
+\[
+\hat{q}_i(\hat{b}_j)=\delta^i_j.
+\]
+
+\paragraph{Orthogonal case.}
+Solve for \(\hat{q}_1=[a\;b]\):
+\begin{align*}
+\hat{q}_1(\hat{b}_1)&=a\cdot2+b\cdot0=1
+&&\Rightarrow&&2a=1
+&&\Rightarrow&&a=\tfrac12,\\
+\hat{q}_1(\hat{b}_2)&=a\cdot0+b\cdot3=0
+&&\Rightarrow&&3b=0
+&&\Rightarrow&&b=0.
+\end{align*}
+Thus
+\[
+\hat{q}_1=\Bigl[\tfrac12\;0\Bigr].
+\]
+
+Solve for \(\hat{q}_2=[c\;d]\):
+\begin{align*}
+\hat{q}_2(\hat{b}_1)&=c\cdot2+d\cdot0=0
+&&\Rightarrow&&2c=0
+&&\Rightarrow&&c=0,\\
+\hat{q}_2(\hat{b}_2)&=c\cdot0+d\cdot3=1
+&&\Rightarrow&&3d=1
+&&\Rightarrow&&d=\tfrac13.
+\end{align*}
+Thus
+\[
+\hat{q}_2=\Bigl[0\;\tfrac13\Bigr].
+\]
+
+\paragraph{Skewed case.}
+(The same system of equations with the skewed basis vectors yields
+\[
+\hat{q}_1=[1\;0],\qquad\hat{q}_2=[-1\;1].)
+\]
+
+Therefore
+\begin{align*}
+\text{Orthogonal:}\quad
+&f=4\hat{q}_1+15\hat{q}_2
+&
+\text{Skewed:}\quad
+&f=7\hat{q}_1+5\hat{q}_2.
+\end{align*}
+
+\section{Concrete Check of Dual-Basis Relations}
+\begin{align*}
+\text{Orthogonal:}\quad
+&\hat{q}_1(\hat{b}_1)=1,\ 
+\hat{q}_1(\hat{b}_2)=0
+&
+\text{Skewed:}\quad
+&\hat{q}_1(\hat{b}_1)=1,\ 
+\hat{q}_1(\hat{b}_2)=0\\[0.5em]
+&\hat{q}_2(\hat{b}_1)=0,\ 
+\hat{q}_2(\hat{b}_2)=1
+&
+&\hat{q}_2(\hat{b}_1)=0,\ 
+\hat{q}_2(\hat{b}_2)=1
+\end{align*}
+
+\section{Summary}
+\begin{itemize}
+\item Same components produce different geometric vectors when the basis changes.
+\item The numbers \(f_i=f(\hat{b}_i)\) change because the basis vectors change.
+\item The dual basis adjusts length and (when necessary) direction so that \(\hat{q}_i(\hat{b}_j)=\delta^i_j\) remains true.
+\end{itemize}
+
+\end{document}
