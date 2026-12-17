@@ -1,0 +1,17 @@
+# Ignore the entire videos directory
+videos/
+
+# Or be more specific if the folder has a different name/path
+# path/to/your/video/folder/
+
+# Alternatively (or in addition), ignore common video extensions everywhere
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.flv
+*.wmv
+*.m4v
+*.mpeg
+*.mpg

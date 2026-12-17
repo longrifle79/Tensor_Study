@@ -1,0 +1,135 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{Tensors from Scratch\\(Linear Functionals and the Dual Basis)}
+\author{Gary Ewing}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Basis and Vector Expansion}
+Any vector can be written uniquely as a linear combination of a chosen basis:
+\[
+v = v_1\hat{b}_1 + v_2\hat{b}_2.
+\]
+(Using a 2-D example for clarity.)
+
+Take the basis
+\[
+\hat{b}_1=\begin{pmatrix}2\\0\end{pmatrix},\qquad
+\hat{b}_2=\begin{pmatrix}0\\3\end{pmatrix}
+\]
+and the components \(v_1=3\), \(v_2=4\). Then
+\[
+v=3\hat{b}_1+4\hat{b}_2
+=\begin{pmatrix}6\\12\end{pmatrix}.
+\]
+
+\section{Linear Functional}
+A linear functional (covector) \(f\) is a function that takes a vector and returns a number and obeys
+\begin{align*}
+f(c\vec{v}) &= c\,f(\vec{v}),\\
+f(\vec{v}+\vec{w}) &= f(\vec{v})+f(\vec{w}).
+\end{align*}
+
+Concrete example: define
+\[
+f\begin{pmatrix}x\\y\end{pmatrix}=2x+5y.
+\]
+
+\section{Applying Linearity}
+Substitute the expansion of \(v\):
+\[
+f(v)=f(3\hat{b}_1+4\hat{b}_2).
+\]
+Additivity splits the sum:
+\[
+f(v)=f(3\hat{b}_1)+f(4\hat{b}_2).
+\]
+Homogeneity pulls the scalars out:
+\[
+f(v)=3\,f(\hat{b}_1)+4\,f(\hat{b}_2).
+\]
+The numbers \(f(\hat{b}_i)\) are ordinary scalars; call them \(f_i\):
+\begin{align*}
+f_1&=f(\hat{b}_1)=f\begin{pmatrix}2\\0\end{pmatrix}\\
+&=2\cdot2+5\cdot0=4,\\
+f_2&=f(\hat{b}_2)=f\begin{pmatrix}0\\3\end{pmatrix}\\
+&=2\cdot0+5\cdot3=15.
+\end{align*}
+Therefore
+\[
+f(v)=3\cdot4+4\cdot15=12+60=72.
+\]
+Direct evaluation gives the same result:
+\[
+f\begin{pmatrix}6\\12\end{pmatrix}=2\cdot6+5\cdot12=12+60=72.
+\]
+
+In matrix form this is the familiar row-column product
+\[
+\begin{bmatrix}4&15\end{bmatrix}
+\begin{bmatrix}3\\4\end{bmatrix}
+=72.
+\]
+
+\section{Dual Basis}
+The dual basis \(\{\hat{q}_1,\hat{q}_2\}\) is the unique set of linear functionals that satisfy
+\[
+\hat{q}_i(\hat{b}_j)=\delta^i_j.
+\]
+The equation \(\hat{q}_i(\hat{b}_j)=\delta^i_j\) is the defining property of the dual basis. It means that the \(i\)-th dual basis covector returns 1 when it acts on the \(i\)-th basis vector and returns 0 when it acts on any other basis vector. This forces each dual basis covector to act as a pure “component extractor,” pulling out exactly one component of any vector and ignoring the rest.
+
+For the basis above they are
+\[
+\hat{q}_1=\Bigl[\tfrac12\;0\Bigr],\qquad
+\hat{q}_2=\Bigl[0\;\tfrac13\Bigr].
+\]
+Any linear functional can be expanded in this dual basis:
+\[
+f=4\hat{q}_1+15\hat{q}_2.
+\]
+
+\section{Why the Dual-Basis Relations Hold}
+Because \(f(v)=v_1f_1+v_2f_2\) and also
+\[
+f(v)=f_1\hat{q}_1(v)+f_2\hat{q}_2(v),
+\]
+the two expressions must agree for every \(v\).  
+Taking \(v=\hat{b}_1\) (so \(v_1=1\), \(v_2=0\)) forces
+\[
+\hat{q}_1(\hat{b}_1)=1,\qquad\hat{q}_1(\hat{b}_2)=0.
+\]
+The same argument for \(\hat{b}_2\) yields the remaining relations
+\[
+\hat{q}_2(\hat{b}_1)=0,\qquad\hat{q}_2(\hat{b}_2)=1.
+\]
+
+\subsection*{Concrete check}
+Basis vectors:
+\[
+\hat{b}_1=\begin{pmatrix}2\\0\end{pmatrix},\qquad
+\hat{b}_2=\begin{pmatrix}0\\3\end{pmatrix}.
+\]
+Dual basis covectors:
+\[
+\hat{q}_1=\Bigl[\tfrac12\;0\Bigr],\qquad
+\hat{q}_2=\Bigl[0\;\tfrac13\Bigr].
+\]
+Now apply them:
+\begin{align*}
+\hat{q}_1(\hat{b}_1)&=\Bigl[\tfrac12\;0\Bigr]\begin{pmatrix}2\\0\end{pmatrix}=1,\\
+\hat{q}_1(\hat{b}_2)&=\Bigl[\tfrac12\;0\Bigr]\begin{pmatrix}0\\3\end{pmatrix}=0,\\
+\hat{q}_2(\hat{b}_1)&=\Bigl[0\;\tfrac13\Bigr]\begin{pmatrix}2\\0\end{pmatrix}=0,\\
+\hat{q}_2(\hat{b}_2)&=\Bigl[0\;\tfrac13\Bigr]\begin{pmatrix}0\\3\end{pmatrix}=1.
+\end{align*}
+These are exactly the values required by \(\hat{q}_i(\hat{b}_j)=\delta^i_j\).
+
+\section{Summary}
+\begin{itemize}
+\item A vector is a linear combination of basis vectors.  
+\item A linear functional is completely determined by the numbers \(f(\hat{b}_i)\).  
+\item Those numbers are precisely the components of \(f\) with respect to the dual basis.  
+\item The dual basis is defined so that it “picks out” the components of any vector.
+\end{itemize}
+
+\end{document}

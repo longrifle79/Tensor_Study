@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\title{Tensors from Scratch\\(Linear Functionals and the Dual Basis)}
+\author{Gary Ewing}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Basis and Vector Expansion}
+Any vector can be written uniquely as a linear combination of a chosen basis:
+\[
+v = v_1\hat{b}_1 + v_2\hat{b}_2 + v_3\hat{b}_3.
+\]
+The numbers \(v_i\) are the components of \(v\) in that basis.  
+(The column \([3,-4,2]^T\) is simply one concrete example of such a \(v\).)
+
+\section{Linear Functional}
+A linear functional (covector) \(f\) is a function that takes a vector and returns a number and obeys
+\begin{align*}
+f(c\vec{v}) &= c\,f(\vec{v}),\\
+f(\vec{v}+\vec{w}) &= f(\vec{v})+f(\vec{w}).
+\end{align*}
+
+\section{Applying Linearity}
+Substitute the expansion of \(v\):
+\[
+f(v) = f(v_1\hat{b}_1 + v_2\hat{b}_2 + v_3\hat{b}_3).
+\]
+Additivity splits the sum:
+\[
+f(v) = f(v_1\hat{b}_1) + f(v_2\hat{b}_2) + f(v_3\hat{b}_3).
+\]
+Homogeneity pulls the scalars out:
+\[
+f(v) = v_1 f(\hat{b}_1) + v_2 f(\hat{b}_2) + v_3 f(\hat{b}_3).
+\]
+The three numbers \(f(\hat{b}_i)\) are ordinary scalars; call them \(f_i\):
+\[
+f_i := f(\hat{b}_i).
+\]
+Therefore
+\[
+f(v) = v_1 f_1 + v_2 f_2 + v_3 f_3.
+\]
+In matrix form this is the familiar row-column product
+\[
+\begin{bmatrix} f_1 & f_2 & f_3 \end{bmatrix}
+\begin{bmatrix} v_1 \\ v_2 \\ v_3 \end{bmatrix}
+= v_1 f_1 + v_2 f_2 + v_3 f_3.
+\]
+
+\section{Dual Basis}
+The dual basis \(\{\hat{q}_1,\hat{q}_2,\hat{q}_3\}\) is the unique set of linear functionals that satisfy
+\[
+\hat{q}_i(\hat{b}_j) = \delta^i_j.
+\]
+Any linear functional can be expanded in this dual basis exactly as a vector is expanded in the original basis:
+\[
+f = f_1\hat{q}_1 + f_2\hat{q}_2 + f_3\hat{q}_3.
+\]
+(The same numbers \(f_i\) appear in both expansions.)
+
+\section{Why the Dual-Basis Relations Hold}
+Because \(f(v) = v_1 f_1 + v_2 f_2 + v_3 f_3\) and also
+\[
+f(v) = f_1\hat{q}_1(v) + f_2\hat{q}_2(v) + f_3\hat{q}_3(v),
+\]
+the two expressions must agree for every \(v\).  
+Taking \(v = \hat{b}_1\) (so \(v_1=1\), \(v_2=v_3=0\)) immediately forces
+\[
+\hat{q}_1(\hat{b}_1)=1,\quad
+\hat{q}_1(\hat{b}_2)=0,\quad
+\hat{q}_1(\hat{b}_3)=0.
+\]
+The same argument for the other basis vectors yields the full set of relations
+\[
+\hat{q}_i(\hat{b}_j)=\delta^i_j.
+\]
+
+\section{Summary}
+- A vector is a linear combination of basis vectors.  
+- A linear functional is completely determined by the three numbers \(f(\hat{b}_i)\).  
+- Those numbers are precisely the components of \(f\) with respect to the dual basis.  
+- The dual basis is defined so that it “picks out” the components of any vector.
+
+\end{document}

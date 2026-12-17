@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,tikz,xcolor}
+\usetikzlibrary{arrows.meta}
+\definecolor{primal}{RGB}{28,91,145}
+\definecolor{dual}{RGB}{160,67,26}
+\newcommand{\colv}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\rowv}[2]{\begin{bmatrix}#1&#2\end{bmatrix}}
+\newcommand{\bv}{\mathbf b}
+\newcommand{\vv}{\mathbf v}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Tensors from Scratch}\\[5pt]
+{\large Part I: Linear Functionals and the Dual Basis}\\[8pt]
+Gary Ewing
+\end{center}
+\section{Vectors and linear functionals}
+A basis is a set of linearly independent vectors that spans the space. In two dimensions every vector has a unique expansion
+\[\vv=v^1\bv_1+v^2\bv_2.\]
+The superscripts on $v^1,v^2$ are indices, not powers. All displayed columns and rows below use standard Cartesian coordinates unless stated otherwise. We do not use hats because basis vectors need not have unit length.
+
+A linear functional (covector) $f:\mathbb R^2\to\mathbb R$ takes a vector and returns a scalar. Its two defining properties are
+\begin{align*}
+f(c\vv)&=c f(\vv) &&\text{(homogeneity)},\\
+f(\vv+\mathbf w)&=f(\vv)+f(\mathbf w) &&\text{(additivity)}.
+\end{align*}
+Throughout these notes we use the same functional:
+\[f\left(\colv{x}{y}\right)=2x+5y=\rowv{2}{5}\colv{x}{y}.\]
+For any chosen basis, apply the two properties in order:
+\begin{align*}
+f(\vv)&=f(v^1\bv_1+v^2\bv_2)\\
+&=f(v^1\bv_1)+f(v^2\bv_2)\\
+&=v^1 f(\bv_1)+v^2 f(\bv_2)\\
+&=v^1 f_1+v^2 f_2,\qquad f_i:=f(\bv_i).
+\end{align*}
+The numbers $f_i$ depend on the chosen basis, even though the rule $f$ does not.
+\clearpage
+\section{A concrete orthogonal example}
+Choose $\bv_1=\colv{2}{0}$, $\bv_2=\colv{0}{3}$ and $v^1=3$, $v^2=4$.
+\begin{align*}
+\vv&=3\bv_1+4\bv_2=3\colv{2}{0}+4\colv{0}{3}\\
+&=\colv{6}{0}+\colv{0}{12}=\colv{6}{12}.
+\end{align*}
+\begin{center}
+\begin{tikzpicture}[scale=.30,>=Stealth]
+\draw[->,gray] (-1,0)--(8,0) node[right]{$x$};
+\draw[->,gray] (0,-1)--(0,14) node[above]{$y$};
+\draw[->,very thick,primal] (0,0)--(2,0) node[below]{$\bv_1$};
+\draw[->,very thick,primal] (0,0)--(0,3) node[left]{$\bv_2$};
+\draw[->,thick,dual] (0,0)--(6,0) node[midway,below=13pt]{$3\bv_1$};
+\draw[->,thick,dual] (6,0)--(6,12) node[midway,right]{$4\bv_2$};
+\draw[->,very thick] (0,0)--(6,12) node[above right]{$\vv=(6,12)$};
+\end{tikzpicture}
+\end{center}
+The coefficients count basis-vector steps, not Cartesian distances.
+\begin{align*}
+f_1&=f(\bv_1)=2(2)+5(0)=4,\\
+f_2&=f(\bv_2)=2(0)+5(3)=15,\\
+f(\vv)&=3(4)+4(15)=12+60=72.
+\end{align*}
+Direct check: $f(\colv{6}{12})=2(6)+5(12)=12+60=72$.
+\clearpage
+\section{Why we need a dual basis}
+Define $q^1(\vv)=v^1$ and $q^2(\vv)=v^2$: these functions extract the unique coefficients in the basis expansion. They are linear because adding vectors adds their coefficients, and scaling a vector scales its coefficients. In particular, the coefficients of $\bv_1$ are $(1,0)$ and those of $\bv_2$ are $(0,1)$. Thus
+\[\boxed{q^i(\bv_j)=\delta^i_j=\begin{cases}1&i=j,\\0&i\ne j.\end{cases}}\]
+Conversely, any linear functions satisfying these four equations must extract the coefficients:
+\begin{align*}
+q^1(\vv)&=v^1q^1(\bv_1)+v^2q^1(\bv_2)=v^1(1)+v^2(0)=v^1,\\
+q^2(\vv)&=v^1q^2(\bv_1)+v^2q^2(\bv_2)=v^1(0)+v^2(1)=v^2.
+\end{align*}
+This proves uniqueness. It also explains why the dual basis is useful: for every vector,
+\begin{align*}
+f(\vv)&=f_1v^1+f_2v^2\\
+&=f_1q^1(\vv)+f_2q^2(\vv)\\
+&=(f_1q^1+f_2q^2)(\vv).
+\end{align*}
+Since the two functions agree on every input, $\boxed{f=f_1q^1+f_2q^2}$.
+\section{Compute the orthogonal dual basis}
+Let $\bv_1=\colv{2}{0}$ and $\bv_2=\colv{0}{3}$. A general linear functional in Cartesian coordinates is a row. Write $q^1=\rowv{a}{b}$ and $q^2=\rowv{c}{d}$. Apply the defining equations:
+\begin{align*}
+q^1(\bv_1)&=2a+0b=1\quad\Rightarrow\quad 2a=1\quad\Rightarrow\quad a=\tfrac12,\\
+q^1(\bv_2)&=0a+3b=0\quad\Rightarrow\quad 3b=0\quad\Rightarrow\quad b=0,\\
+q^2(\bv_1)&=2c+0d=0\quad\Rightarrow\quad 2c=0\quad\Rightarrow\quad c=0,\\
+q^2(\bv_2)&=0c+3d=1\quad\Rightarrow\quad 3d=1\quad\Rightarrow\quad d=\tfrac13.
+\end{align*}
+\[\boxed{q^1=\rowv{\tfrac12}{0},\qquad q^2=\rowv{0}{\tfrac13}}\]
+Check the four products:
+\begin{align*}
+q^1(\bv_1)&=\tfrac12(2)+0(0)=1,&q^1(\bv_2)&=\tfrac12(0)+0(3)=0,\\
+q^2(\bv_1)&=0(2)+\tfrac13(0)=0,&q^2(\bv_2)&=0(0)+\tfrac13(3)=1.
+\end{align*}
+\clearpage
+\section{Reconstruct the functional}
+The coefficients of $f$ in the dual basis are $f_1=4$ and $f_2=15$:
+\begin{align*}
+f&=4q^1+15q^2\\
+&=4\rowv{\tfrac12}{0}+15\rowv{0}{\tfrac13}\\
+&=\rowv{2}{0}+\rowv{0}{5}=\rowv{2}{5}.
+\end{align*}
+On our original vector, the dual covectors extract
+\begin{align*}
+q^1(\vv)&=\tfrac12(6)+0(12)=3,\\
+q^2(\vv)&=0(6)+\tfrac13(12)=4.
+\end{align*}
+Therefore $f(\vv)=\rowv{4}{15}\colv{3}{4}=4(3)+15(4)=72$.
+
+\section{Geometric preview}
+In Euclidean space, a row $q^i$ can be represented by the column $\bv^i=(q^i)^T$ because $q^i(\vv)=\bv^i\cdot\vv$. In this example the reciprocal vectors are $\bv^1=\colv{1/2}{0}$ and $\bv^2=\colv{0}{1/3}$. They point in the original directions but have reciprocal lengths. In a skewed basis their directions change as well. The next document explains why.
+
+\textbf{Remember:} $q^i$ is a function, $\bv^i$ is its Euclidean vector representative, and $f_i$ is a scalar coefficient. These are three different objects.
+\end{document}
